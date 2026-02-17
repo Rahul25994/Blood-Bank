@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-primary mb-4">All Blood Requests</h2>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Patient</th>
+            <th>Blood Group</th>
+            <th>City</th>
+            <th>Status</th>
+        </tr>
+        {% for r in requests %}
+        <tr>
+            <td>{{ r.patient_name }}</td>
+            <td>{{ r.blood_group }}</td>
+            <td>{{ r.city }}</td>
+            <td>{{ r.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

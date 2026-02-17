@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Bank</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR (GLOBAL) -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">🩸 BloodBank</a>
+
+        <ul class="navbar-nav ms-auto">
+
+            <!-- PUBLIC LINKS -->
+            <li class="nav-item">
+                <a class="nav-link" href="/">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="/search/">Search Donors</a>
+            </li>
+
+            {% if user.is_authenticated %}
+
+                <!-- DASHBOARD -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'dashboard' %}">
+                        Dashboard
+                    </a>
+                </li>
+
+                <!-- STAFF PANEL (ONLY STAFF & SUPERUSER) -->
+                {% if user.is_superuser or user.profile.role == 'STAFF' %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'pending-request-list' %}">
+                        Staff Panel
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- LOGOUT -->
+                <li class="nav-item">
+                    <a class="btn btn-light text-danger ms-2"
+                       href="{% url 'logout' %}">
+                        Logout
+                    </a>
+                </li>
+
+            {% else %}
+
+                <!-- LOGIN -->
+                <li class="nav-item">
+                    <a class="btn btn-light text-danger ms-2"
+                       href="{% url 'login' %}">
+                        Login
+                    </a>
+                </li>
+
+            {% endif %}
+
+        </ul>
+    </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+{% block content %}{% endblock %}
+
+<!-- FOOTER (GLOBAL) -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    © 2026 Blood Bank Management System
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section style="
+    background: linear-gradient(135deg, #b30000, #ff4d4d);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+">
+    <h1 class="display-4 fw-bold">Donate Blood, Save Lives</h1>
+    <p class="lead mt-3">Your one donation can save up to three lives.</p>
+
+    <div class="mt-4">
+
+        {% if user.is_authenticated %}
+            <a href="/donor/create/" class="btn btn-light btn-lg text-danger fw-bold mx-2">
+                Become a Donor
+            </a>
+
+            <a href="/requests/create/" class="btn btn-outline-light btn-lg mx-2">
+                Request Blood
+            </a>
+        {% else %}
+            <a href="/accounts/login/?next=/donor/create/"
+               class="btn btn-light btn-lg text-danger fw-bold mx-2">
+                Become a Donor
+            </a>
+
+            <a href="/accounts/login/?next=/requests/create/"
+               class="btn btn-outline-light btn-lg mx-2">
+                Request Blood
+            </a>
+        {% endif %}
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="container my-5">
+    <h2 class="text-center fw-bold mb-4">Features</h2>
+
+    <div class="row text-center g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 h-100">
+                <h4 class="text-danger">Find Donors</h4>
+                <p class="text-muted">Search donors by blood group and location.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 h-100">
+                <h4 class="text-danger">Blood Requests</h4>
+                <p class="text-muted">Create urgent blood requests in seconds.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 h-100">
+                <h4 class="text-danger">Secure System</h4>
+                <p class="text-muted">Verified donors and secure data handling.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
